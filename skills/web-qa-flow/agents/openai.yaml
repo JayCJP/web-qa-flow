@@ -1,0 +1,9 @@
+version: 1
+metadata:
+  key: "web-qa-flow"
+interface:
+  display_name: "浏览器自动化测试工作流（前端独立版）"
+  short_description: "Turn frontend requirements, prototypes, and AC into testability analysis, role-merged test cases, ego-browser execution, and evidence-backed reports."
+  default_prompt: "Use the web-qa-flow skill to assess frontend testability, list user info gaps, design prioritized role-merged test cases, run authorized ego-browser tests, and deliver evidence-backed defect and test reports."
+policy:
+  allow_implicit_invocation: true

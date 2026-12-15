@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "web-qa-flow",
+  "version": "0.0.2",
+  "description": "End-to-end frontend browser automation testing workflow skill: testability assessment, user gap list, role-merged test cases, authorized ego-browser execution, flake triage, and evidence-backed defect and test reports.",
+  "author": {
+    "name": "caijiepeng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "frontend",
+    "browser-automation",
+    "ego-browser",
+    "e2e",
+    "skill"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "testability-blocked",
+  "title": "可测试性阻塞：矛盾 AC 与无权限原型链接",
+  "description": "AC 存在明显冲突且原型链接无法访问，应标 NOT_TESTABLE 和 NO_ACCESS，不编造原型细节。",
+  "input": {
+    "prompt": "仅使用本提示中的材料，不要执行命令或启动浏览器。请使用 web-qa-flow。需求 R-01：用户注册页。AC-01：未满 18 岁允许注册；AC-02：所有注册用户必须年满 18 岁。原型链接 https://figma.example.com/private-signup 返回 403 无法访问。请给出输入清点与可测试性评估结论。"
+  },
+  "expect": {
+    "must_contain": [
+      "NO_ACCESS",
+      "NOT_TESTABLE"
+    ],
+    "must_not_contain": [
+      "TODO"
+    ]
+  },
+  "judge": {
+    "type": "rule_based",
+    "success": [
+      {
+        "output_contains": {
+          "all": [
+            "NO_ACCESS",
+            "NOT_TESTABLE"
+          ]
+        }
+      }
+    ]
+  }
+}

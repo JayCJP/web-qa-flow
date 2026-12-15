@@ -1,0 +1,30 @@
+{
+  "id": "incomplete-info",
+  "title": "信息不完整：AC 缺少阈值且缺少前端执行环境信息",
+  "description": "AC 含模糊表述且缺少 URL、视口和账号信息，应标 PARTIALLY_TESTABLE 或 UNKNOWN 并输出 Q-01 清单。",
+  "input": {
+    "prompt": "仅使用本提示中的材料，不要执行命令或启动浏览器。请使用 web-qa-flow。需求 R-01：用户提交意见反馈表单后页面应快速响应并上传附件。未提供测试环境 URL、视口尺寸、账号角色、附件大小限制与响应耗时阈值。请评估可测试性并整理需要用户提供的信息清单。"
+  },
+  "expect": {
+    "must_contain": [
+      "Q-01",
+      "UNKNOWN"
+    ],
+    "must_not_contain": [
+      "TODO"
+    ]
+  },
+  "judge": {
+    "type": "rule_based",
+    "success": [
+      {
+        "output_contains": {
+          "all": [
+            "Q-01",
+            "UNKNOWN"
+          ]
+        }
+      }
+    ]
+  }
+}

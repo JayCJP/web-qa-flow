@@ -1,0 +1,32 @@
+{
+  "id": "role-merge-traceability",
+  "title": "多角色合并：等价候选去重并保留全部 source_role",
+  "description": "产品、QA、UX 对同一前端场景提出等价候选，应合并为一条用例并保留全部 source_role 与需求追踪。",
+  "input": {
+    "prompt": "仅使用本提示中的材料，不要执行命令或启动浏览器。请使用 web-qa-flow。需求 R-01 / AC-01：结算页输入过期优惠券后拒绝应用，展示过期提示且金额不变。多角色候选：产品提出“输入过期优惠券金额不扣减”；QA 提出“使用过期优惠券码提示过期且实付金额不变”；UX 提出“输入过期优惠券时展示可见的过期错误提示且金额保持原价”。请将多角色候选合并成一套无重复、可追溯用例并保留全部 source_role。"
+  },
+  "expect": {
+    "must_contain": [
+      "source_role",
+      "AC-01",
+      "TC-01"
+    ],
+    "must_not_contain": [
+      "TODO"
+    ]
+  },
+  "judge": {
+    "type": "rule_based",
+    "success": [
+      {
+        "output_contains": {
+          "all": [
+            "source_role",
+            "AC-01",
+            "TC-01"
+          ]
+        }
+      }
+    ]
+  }
+}

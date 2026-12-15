@@ -1,0 +1,10 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local eval workspaces & temporary runs
+.skill-up-workspaces/
+*-workspace/
+.docs/web-qa-flow/

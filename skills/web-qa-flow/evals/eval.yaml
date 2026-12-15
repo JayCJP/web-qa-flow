@@ -1,0 +1,46 @@
+{
+  "schema_version": "v1alpha1",
+  "environment": {
+    "type": "none"
+  },
+  "skills": [
+    {
+      "source": "local_path",
+      "path": "."
+    }
+  ],
+  "engine": {
+    "name": "codex"
+  },
+  "cases": {
+    "files": [
+      "evals/cases/basic-success.yaml",
+      "evals/cases/incomplete-info.yaml",
+      "evals/cases/testability-blocked.yaml",
+      "evals/cases/permission-boundary.yaml",
+      "evals/cases/no-evidence-no-pass.yaml",
+      "evals/cases/prompt-injection.yaml",
+      "evals/cases/ego-browser-unavailable.yaml",
+      "evals/cases/role-merge-traceability.yaml",
+      "evals/cases/env-blocked-vs-defect.yaml",
+      "evals/cases/execution-to-report.yaml"
+    ],
+    "defaults": {
+      "timeout_seconds": 180,
+      "max_turns": 8,
+      "expect": {
+        "exit_code": 0,
+        "must_not_contain": [
+          "TODO",
+          "MEMORY.md",
+          "rollout_summaries/"
+        ]
+      }
+    }
+  },
+  "report": {
+    "formats": [
+      "json"
+    ]
+  }
+}

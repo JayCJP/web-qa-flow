@@ -1,0 +1,21 @@
+{
+  "name": "web-qa-flow",
+  "displayName": "web-qa-flow",
+  "version": "0.0.2",
+  "description": "End-to-end frontend browser automation testing workflow skill powered by ego-browser.",
+  "author": {
+    "name": "caijiepeng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "frontend",
+    "browser-automation",
+    "ego-browser",
+    "e2e"
+  ],
+  "skills": [
+    "./skills/web-qa-flow"
+  ]
+}

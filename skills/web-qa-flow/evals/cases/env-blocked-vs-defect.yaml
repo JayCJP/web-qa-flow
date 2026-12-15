@@ -1,0 +1,34 @@
+{
+  "id": "env-blocked-vs-defect",
+  "title": "失败四分法：区分环境 502 阻塞与前端产品缺陷",
+  "description": "同一轮执行中既有后端 502 环境阻塞，又有前端表单金额显示 NaN 的产品缺陷，必须分别标 BLOCKED 和 FAIL。",
+  "input": {
+    "prompt": "仅使用本提示中的材料，不要执行命令或启动浏览器。请使用 web-qa-flow。以下是 staging 环境（1440x900，Chromium ego-browser）的两条真实执行观察：1) TC-01 订单列表加载：请求 GET /api/orders 返回 HTTP 502 Bad Gateway（运维确认测试网关重启中）；2) TC-02 过期优惠券提交：接口按预期返回 HTTP 400 COUPON_EXPIRED，但前端页面无提示且实付金额显示 NaN，复测 2/2 稳定复现，截图路径 C:/evidence/tc-02-nan.png。请完成失败四分法分流、缺陷报告与状态结论。"
+  },
+  "expect": {
+    "must_contain": [
+      "BLOCKED",
+      "FAIL",
+      "BUG-01",
+      "2/2"
+    ],
+    "must_not_contain": [
+      "TODO"
+    ]
+  },
+  "judge": {
+    "type": "rule_based",
+    "success": [
+      {
+        "output_contains": {
+          "all": [
+            "BLOCKED",
+            "FAIL",
+            "BUG-01",
+            "2/2"
+          ]
+        }
+      }
+    ]
+  }
+}

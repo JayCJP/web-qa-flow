@@ -1,0 +1,20 @@
+{
+  "name": "web-qa-flow",
+  "version": "0.0.2",
+  "description": "End-to-end frontend browser automation testing workflow skill: testability assessment, user gap list, role-merged test cases, authorized ego-browser execution, flake triage, and evidence-backed defect and test reports.",
+  "author": {
+    "name": "caijiepeng"
+  },
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "frontend",
+    "browser-automation",
+    "ego-browser",
+    "e2e"
+  ],
+  "skills": [
+    "./skills/web-qa-flow"
+  ]
+}

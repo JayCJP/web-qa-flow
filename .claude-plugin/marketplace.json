@@ -1,0 +1,24 @@
+{
+  "name": "web-qa-flow",
+  "owner": {
+    "name": "caijiepeng"
+  },
+  "description": "Frontend browser automation testing workflow plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "web-qa-flow",
+      "source": "./",
+      "version": "0.0.2",
+      "description": "Turn frontend requirements, prototypes, and acceptance criteria into testability assessment, role-merged test cases, authorized ego-browser execution, and evidence-backed defect and test reports.",
+      "category": "testing",
+      "keywords": [
+        "qa",
+        "testing",
+        "frontend",
+        "browser-automation",
+        "ego-browser",
+        "e2e"
+      ]
+    }
+  ]
+}
