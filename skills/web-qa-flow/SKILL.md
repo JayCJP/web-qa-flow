@@ -22,7 +22,8 @@ metadata:
 
 1. **先读主规范**：每次执行必须先读取 `prompts/web-qa-flow.md`，严格遵守 8 阶段规程、字段要求与证据合同。
 2. **顺序推进与轻重分离归档**：阶段 0 输入清点 → 阶段 1 前端可测试性评估 → 阶段 2 待用户提供信息（`Q-xx`） → 阶段 3 前端测试方案 → 阶段 4 测试用例设计（多角色合并 + 追踪矩阵） → 阶段 5 `ego-browser` 执行（需授权） → 阶段 6 Flaky 四分法与缺陷/观察项报告 → 阶段 7 测试报告汇总。轻量文档归档到 `<cwd>/.docs/web-qa-flow/<run-id>/`，重型脚本与证据统一放到 Git 之外的 `~/.web-qa-flow/runs/<project-name>/<run-id>/`。
-3. **缺信息与未授权处理**：输入不全时先交付受限初版，显式列出假设与 `Q-xx` 缺口；仅要求设计或未获浏览器执行授权时，跳过阶段 5/6 并标 `NOT_RUN`。
+3. **复用历史 run（可选）**：用户提供 `reuse_run_id` 或明确要求"复用/继续上次测试"时，在阶段 0 以**只读**方式加载历史 run 的方案、用例、缺陷/报告与执行脚本/证据作为基线，新 run 使用新时间戳目录、只做增量，历史目录严禁改写。未指定时保持从零开始的默认流程。
+4. **缺信息与未授权处理**：输入不全时先交付受限初版，显式列出假设与 `Q-xx` 缺口；仅要求设计或未获浏览器执行授权时，跳过阶段 5/6 并标 `NOT_RUN`。
 
 ## 核心约束
 
@@ -44,7 +45,7 @@ metadata:
 - `references/ego-browser-execution-guide.md`：进入阶段 5（`ego-browser` 执行）与阶段 6（Flaky 四分法分流）前必读。
 - `references/report-and-defect-templates.md`：阶段 6（缺陷分级与缺陷报告）与阶段 7（测试汇总报告）时读取。
 - `output-formats.md`：当用户需要导出 CSV / Excel / JSON / Word 格式时读取（默认 Markdown）。
-- `quick-start.md` 与 `examples/sample-run.md`：快速上手或需要端到端脱敏示例时参考。
+- `quick-start.md` 与 `examples/sample-run.md`：快速上手或需要端到端脱敏示例时参考（含"复用历史 run"的触发模板）。
 
 ## 交付前自检
 

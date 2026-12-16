@@ -29,3 +29,21 @@
 ```
 
 **你会得到**：项目内干净的 `00`–`05` Markdown 报告文档 + Git 之外完整归档的 `scripts/round-*.mjs`、`evidence/screenshots/`、`evidence/snapshots/`、`evidence/raw/`、`evidence/execution-log.json` 以及对话摘要。
+
+---
+
+## 场景 C：复用上一次 run 的资源继续/回归测试
+
+在输入中给出上次 run-id，Agent 会以只读方式加载历史方案、用例、缺陷/报告与脚本/证据作为基线，新 run 只做增量（历史目录不改不覆盖）：
+
+```text
+使用 web-qa-flow 继续测试，复用上一次 run：
+- reuse_run_id: 20261215-1728-initiate-talk-silent-visitor
+- 项目：CustomerServiceSystem
+- 本次目标：仅重跑历史 FAIL/BLOCKED 用例 + 新增 1 条边界场景（其余 PASS 用例沿用，标 STALE 风险）
+- [需求变更/新的 AC，若有]
+```
+
+若沿用场景 B 的执行授权，再附上相同的环境/URL/视口/登录方式/允许动作说明即可。
+
+**你会得到**：新时间戳目录下新 run 的 `00`–`05` 文档，`00` 中登记 `source_run` 与复用基线清单；沿用的用例在追踪矩阵标 `source_run`，历史脚本被复制/参数化到新 run 的 `scripts/`，旧证据不被改写。
